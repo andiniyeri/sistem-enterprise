@@ -4,8 +4,7 @@
   # ==========================================
   product-service:
     build: ./product-service
-    ports:
-      - "3000:3000"
+    
     environment:
       DB_HOST: product-db
       DB_USER: appuser
@@ -47,8 +46,7 @@
   # ==========================================
   cart-service:
     build: ./cart-service
-    ports:
-      - "3001:3001"
+   
     environment:
       DB_CONNECTION: pgsql
       DB_HOST: cart-db
@@ -84,8 +82,7 @@
       POSTGRES_DB: cartdb
       POSTGRES_USER: appuser
       POSTGRES_PASSWORD: apppassword
-    ports:
-      - "5432:5432"
+    
     volumes:
       - cart-db-data:/var/lib/postgresql/data
     healthcheck:
@@ -102,8 +99,7 @@
   order-service:
     build:
       context: ./order-service
-    ports:
-      - "3003:3003"
+    
     environment:
       APP_ENV: production
       APP_DEBUG: "false"
@@ -165,8 +161,7 @@
   # ==========================================
   review-service:
     build: ./review-service
-    ports:
-      - "3002:3002"
+    
     environment:
       HOST: 0.0.0.0
       PORT: 3002
@@ -213,6 +208,9 @@
       PRODUCT_URL: http://product-service:3000
       CART_URL: http://cart-service:3001
       REVIEW_URL: http://review-service:3002
+      ORDER_URL: http://order-service:3003
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET belum diisi di file .env}
+      LOGIN_LIMIT: ${LOGIN_LIMIT:-10}
     depends_on:
       - product-service
       - cart-service

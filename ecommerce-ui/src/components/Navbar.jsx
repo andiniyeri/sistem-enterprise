@@ -1,15 +1,16 @@
-// src/components/Navbar.jsx
-// Menu navigasi dan pemilih user. Belum ada login, jadi user dipilih manual.
+﻿// src/components/Navbar.jsx
+// Menu navigasi, nama user yang sedang login, dan tombol keluar.
 
 import { NavLink } from 'react-router-dom'
+import { useAuth } from '../auth/AuthContext'
 
-const USERS = [1, 2, 3, 4, 5]
+export default function Navbar() {
+  const { user, logout } = useAuth()
 
-export default function Navbar({ userId, onUserChange }) {
   return (
     <header className="navbar">
       <NavLink to="/" className="logo">
-        <span className="logo-icon">🛍</span>
+        <span className="logo-icon">&#x1F6CD;</span>
         Toko Online
       </NavLink>
 
@@ -21,17 +22,21 @@ export default function Navbar({ userId, onUserChange }) {
       </nav>
 
       <div className="nav-right">
-        <label className="user">
-          <select value={userId} onChange={(e) => onUserChange(Number(e.target.value))}>
-            {USERS.map((id) => (
-              <option key={id} value={id}>
-                User {id}
-              </option>
-            ))}
-          </select>
-        </label>
+        {user ? (
+          <div className="user">
+            <span>
+              {user.name}
+              {user.role === 'admin' && ' (admin)'}
+            </span>
+            <button type="button" onClick={logout}>
+              Keluar
+            </button>
+          </div>
+        ) : (
+          <NavLink to="/login">Masuk</NavLink>
+        )}
         <NavLink to="/cart" className="btn-dark">
-          🛒 Keranjang
+          &#x1F6D2; Keranjang
         </NavLink>
       </div>
     </header>

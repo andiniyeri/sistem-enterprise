@@ -1,11 +1,15 @@
-// src/components/ReviewForm.jsx
+﻿// src/components/ReviewForm.jsx
 // Formulir untuk menulis review. Mengirim ke review-service lewat reviewApi.
 
 import { useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { createReview } from '../api/reviewApi'
+import { useAuth } from '../auth/AuthContext'
 import { describeError } from '../utils/format'
 
-export default function ReviewForm({ productId, userId, onCreated }) {
+export default function ReviewForm({ productId, onCreated }) {
+  const { user } = useAuth()
+  const location = useLocation()
   const [rating, setRating] = useState(5)
   const [comment, setComment] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -17,7 +21,7 @@ export default function ReviewForm({ productId, userId, onCreated }) {
     setError(null)
 
     try {
-      await createReview({ productId, userId, rating, comment })
+      await createReview({ productId, userId: user.id, rating, comment })
       setComment('')
       onCreated() // beri tahu halaman induk supaya daftar review dimuat ulang
     } catch (err) {
@@ -27,9 +31,21 @@ export default function ReviewForm({ productId, userId, onCreated }) {
     }
   }
 
+  // Pengunjung yang belum login hanya melihat tautan ke halaman login.
+  if (!user) {
+    return (
+      <p className="muted">
+        <Link to="/login" state={{ from: location.pathname }}>
+          Masuk
+        </Link>{' '}
+        untuk menulis review.
+      </p>
+    )
+  }
+
   return (
     <form className="form" onSubmit={handleSubmit}>
-      <h3>Tulis review sebagai user {userId}</h3>
+      <h3>Tulis review sebagai {user.name}</h3>
       <label>
         Rating
         <select value={rating} onChange={(e) => setRating(Number(e.target.value))}>

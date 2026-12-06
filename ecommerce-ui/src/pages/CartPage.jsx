@@ -1,14 +1,19 @@
-// src/pages/CartPage.jsx
+﻿// src/pages/CartPage.jsx
 // Halaman keranjang: isi dari cart-service, nama dan harga dari product-service.
 
 import { useState } from 'react'
 import { getCartDetail } from '../api/aggregate'
+import { useAuth } from '../auth/AuthContext'
 import { clearCart, removeCartItem, updateCartItem } from '../api/cartApi'
 import AsyncView from '../components/AsyncView'
 import { useAsync } from '../hooks/useAsync'
 import { describeError, formatRupiah } from '../utils/format'
 
-export default function CartPage({ userId }) {
+export default function CartPage() {
+  const { user } = useAuth()
+  // Halaman ini hanya bisa dibuka setelah login (lihat RequireAuth), jadi user pasti ada.
+  const userId = user.id
+
   const { loading, data, error, reload } = useAsync(() => getCartDetail(userId), [userId])
   const [actionError, setActionError] = useState(null)
 

@@ -1,17 +1,22 @@
-// src/pages/ProductDetailPage.jsx
+﻿// src/pages/ProductDetailPage.jsx
 // Halaman detail: informasi produk, tombol masuk keranjang, dan daftar review.
 
 import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { getProductDetail } from '../api/aggregate'
 import { addToCart } from '../api/cartApi'
+import { deleteProduct } from '../api/productApi'
+import { useAuth } from '../auth/AuthContext'
 import AsyncView from '../components/AsyncView'
 import ReviewForm from '../components/ReviewForm'
 import StarRating from '../components/StarRating'
 import { useAsync } from '../hooks/useAsync'
 import { describeError, formatRupiah } from '../utils/format'
 
-export default function ProductDetailPage({ userId }) {
+export default function ProductDetailPage() {
+  const { user } = useAuth()
+  const navigate = useNavigate()
+  const location = useLocation()
   const { id } = useParams() // nilai :id dari alamat /products/:id
   const { loading, data, error, reload } = useAsync(() => getProductDetail(id), [id])
 
@@ -20,10 +25,25 @@ export default function ProductDetailPage({ userId }) {
   const [cartMessage, setCartMessage] = useState(null)
 
   async function handleAddToCart() {
+    // Belum login: arahkan ke halaman login, lalu kembali ke produk ini.
+    if (!user) {
+      navigate('/login', { state: { from: location.pathname } })
+      return
+    }
+
     const amount = Math.max(1, Number(quantity) || 1)
     try {
-      await addToCart(userId, Number(id), amount)
+      await addToCart(user.id, Number(id), amount)
       setCartMessage({ type: 'success', text: 'Produk masuk ke keranjang.' })
+    } catch (err) {
+      setCartMessage({ type: 'error', text: describeError(err) })
+    }
+  }
+
+  async function handleDelete() {
+    try {
+      await deleteProduct(id)
+      navigate('/')
     } catch (err) {
       setCartMessage({ type: 'error', text: describeError(err) })
     }
@@ -58,6 +78,11 @@ export default function ProductDetailPage({ userId }) {
               <button type="button" onClick={handleAddToCart}>
                 Masukkan ke keranjang
               </button>
+              {user?.role === 'admin' && (
+                <button type="button" className="danger" onClick={handleDelete}>
+                  Hapus produk
+                </button>
+              )}
             </div>
             {cartMessage && (
               <p className={`alert alert-${cartMessage.type}`}>{cartMessage.text}</p>
@@ -84,7 +109,7 @@ export default function ProductDetailPage({ userId }) {
               <p className="alert alert-error">Review tidak dapat dimuat saat ini.</p>
             )}
 
-            <ReviewForm productId={Number(id)} userId={userId} onCreated={reload} />
+            <ReviewForm productId={Number(id)} onCreated={reload} />
           </>
         )}
       </AsyncView>
