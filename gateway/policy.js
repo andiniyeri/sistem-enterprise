@@ -29,6 +29,11 @@ const rules = [
     path: /^\/reviews\/product\/\d+$/,
     access: 'public',
   },
+  {
+    methods: READ,
+    path: /^\/catalog$/,
+    access: 'public',
+  },
 
   // Mengubah produk hanya boleh dilakukan admin.
   {
@@ -74,6 +79,11 @@ const rules = [
     access: 'login',
     ownerInPath: 1,
   },
+  {
+    methods: READ,
+    path: /^\/health\/circuits$/,
+    access: 'admin',
+  },
 
   // Harus login saja.
   // Kepemilikan data diperiksa oleh service terkait.
@@ -87,6 +97,7 @@ const rules = [
     path: /^\/orders\/\d+(\/pay)?$/,
     access: 'login',
   },
+  
 ]
 
 // Membaca body JSON hanya untuk request

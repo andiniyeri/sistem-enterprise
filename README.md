@@ -206,9 +206,13 @@ lokal. Nama host database/service hanya berfungsi di network Compose.
 | Review DB | `MONGO_INITDB_ROOT_USERNAME`, `MONGO_INITDB_ROOT_PASSWORD` |
 | Order API | `APP_ENV`, `APP_DEBUG`, `APP_URL`, `LOG_CHANNEL`, `CACHE_STORE`, `SESSION_DRIVER`, `QUEUE_CONNECTION`, `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `CART_SERVICE_URL`, `PRODUCT_SERVICE_URL` |
 | Order DB | `MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD` |
-| Gateway | `JWT_SECRET` (wajib), `JWT_EXPIRES_IN` (opsional; default `15m`), `PRODUCT_URL`, `CART_URL`, `REVIEW_URL`, `ORDER_URL` |
+| Gateway | `JWT_SECRET` (wajib), `JWT_EXPIRES_IN` (opsional; default `15m`), `PRODUCT_URL`, `CART_URL`, `REVIEW_URL`, `ORDER_URL`, `UPSTREAM_TIMEOUT_MS`, `UPSTREAM_BUDGET_MS`, `UPSTREAM_RETRIES`, `UPSTREAM_RETRY_BASE_MS`, `UPSTREAM_RETRY_CAP_MS`, `BREAKER_THRESHOLD`, `BREAKER_RESET_MS`, `STALE_MAX_MS` |
 
 `gateway/.env.example`: `JWT_SECRET`. Isi nilainya sebelum menjalankan Gateway.
+Pengaturan upstream Gateway default per panggilan: timeout `3000` ms, budget
+retry `3000` ms, `2` retry, jeda awal `100` ms, dan batas jeda `500` ms.
+Circuit breaker default terbuka setelah `5` kegagalan dan pulih setelah
+`10000` ms; cache katalog menganggap data lama valid selama `30000` ms.
 `product-service/.env.example`: `PORT`, `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`.
 `.env.example` Cart/Order memuat variabel Laravel tambahan: `APP_NAME`, `APP_ENV`,
 `APP_KEY`, `APP_DEBUG`, `APP_URL`, `APP_LOCALE`, `APP_FALLBACK_LOCALE`,

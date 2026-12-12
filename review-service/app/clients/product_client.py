@@ -1,47 +1,58 @@
+
 # app/clients/product_client.py
-# Klien HTTP untuk berbicara dengan product-service. Satu-satunya
-# tempat yang tahu alamat
-# dan cara memanggil service itu, lapisan lain cukup memakai fungsi
-# product_exists().
-
 import os
+
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
-from app.exceptions import ProductServiceUnavailableError
-
-# Batas waktu menunggu jawaban. Tanpa batas ini, product-service
-# yang macet
-# akan membuat request ke review-service ikut menggantung.
-TIMEOUT_SECONDS = 3
+PRODUCT_SERVICE_URL = os.getenv(
+    "PRODUCT_SERVICE_URL",
+    "http://localhost:3000"
+)
 
 
-# True kalau produk ada, False kalau product-service membalas 404.
-# Kalau service tidak bisa dijangkau atau membalas error lain,
-# lempar ProductServiceUnavailableError.
+class ProductServiceUnavailable(Exception):
+    """product-service tidak bisa dihubungi atau sedang bermasalah."""
+
+
+# Satu sesi dipakai bersama, supaya koneksi bisa dipakai ulang.
+# total=1 berarti satu pengulangan, jadi paling banyak dua percobaan.
+retry = Retry(
+    total=1,
+    backoff_factor=0.1,
+    backoff_jitter=0.1,
+    status_forcelist=[408, 429, 502, 503, 504],
+    allowed_methods=["GET"],
+    respect_retry_after_header=True,
+    raise_on_status=False,
+)
+
+session = requests.Session()
+session.mount("http://", HTTPAdapter(max_retries=retry))
+session.mount("https://", HTTPAdapter(max_retries=retry))
+
+
 def product_exists(product_id):
-
-    # Alamat dibaca saat fungsi dipanggil, bukan saat file di-import,
-    # supaya nilai dari .env sudah terbaca oleh load_dotenv().
-    base_url = os.getenv("PRODUCT_SERVICE_URL", "http://localhost:3000")
+    """True kalau produk ada, False kalau tidak ada. Error lain dilempar."""
 
     try:
-        response = requests.get(
-            f"{base_url}/products/{product_id}",
-            timeout=TIMEOUT_SECONDS,
+        response = session.get(
+            f"{PRODUCT_SERVICE_URL}/products/{product_id}",
+            timeout=1
         )
 
-    except requests.RequestException as error:
-        # Mencakup koneksi ditolak, DNS gagal, dan timeout.
-        raise ProductServiceUnavailableError(
-            "Product service tidak dapat dihubungi"
-        ) from error
+    except requests.RequestException as exc:
+        raise ProductServiceUnavailable(
+            "product-service tidak menjawab"
+        ) from exc
+
+    if response.status_code == 200:
+        return True
 
     if response.status_code == 404:
         return False
 
-    if not response.ok:
-        raise ProductServiceUnavailableError(
-            f"Product service membalas error {response.status_code}"
-        )
-
-    return True
+    raise ProductServiceUnavailable(
+        f"product-service menjawab {response.status_code}"
+    )

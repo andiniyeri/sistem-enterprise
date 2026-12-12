@@ -46,7 +46,7 @@ export default function ProductListPage() {
   const filteredProducts = useMemo(() => {
     if (!data) return []
 
-    const list = data.filter((product) => {
+    const list = data.products.filter((product) => {
       const matchesQuery =
         !normalizedQuery ||
         `${product.name} ${product.description ?? ''}`
@@ -132,7 +132,7 @@ export default function ProductListPage() {
             </h2>
             {data && (
               <p className="muted">
-                Menampilkan {filteredProducts.length} dari {data.length} produk
+                Menampilkan {filteredProducts.length} dari {data.products.length} produk
               </p>
             )}
           </div>
@@ -242,27 +242,37 @@ export default function ProductListPage() {
         </div>
 
         <AsyncView loading={loading} error={error} onRetry={reload}>
-          {data &&
-            (filteredProducts.length > 0 ? (
-              <div className="product-grid">
-                {filteredProducts.map((product) => (
-                  <ProductCard key={product.id} product={product} />
-                ))}
-              </div>
-            ) : (
-              <div className="empty-state" role="status">
-                <p className="muted">
-                  {hasActiveFilter
-                    ? 'Tidak ada produk yang sesuai dengan filter atau pencarian Anda.'
-                    : 'Belum ada produk tersedia.'}
+          {data && (
+            <>
+              {data.meta?.stale && (
+                <p className="alert alert-info">
+                  Daftar produk ditampilkan dari data terakhir yang tersimpan.
+                  Stok dan harga mungkin belum yang terbaru.
                 </p>
-                {hasActiveFilter && (
-                  <button type="button" className="btn-ghost btn-sm" onClick={resetFilters}>
-                    Reset Filter
-                  </button>
-                )}
-              </div>
-            ))}
+              )}
+
+              {filteredProducts.length > 0 ? (
+                <div className="product-grid">
+                  {filteredProducts.map((product) => (
+                    <ProductCard key={product.id} product={product} />
+                  ))}
+                </div>
+              ) : (
+                <div className="empty-state" role="status">
+                  <p className="muted">
+                    {hasActiveFilter
+                      ? 'Tidak ada produk yang sesuai dengan filter atau pencarian Anda.'
+                      : 'Belum ada produk tersedia.'}
+                  </p>
+                  {hasActiveFilter && (
+                    <button type="button" className="btn-ghost btn-sm" onClick={resetFilters}>
+                      Reset Filter
+                    </button>
+                  )}
+                </div>
+              )}
+            </>
+          )}
         </AsyncView>
       </section>
     </div>
