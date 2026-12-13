@@ -14,11 +14,19 @@ export default function ProductListPage() {
       <h1>Produk</h1>
       <AsyncView loading={loading} error={error} onRetry={reload}>
         {data && (
-          <div className="grid">
-            {data.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
+          <>
+            {data.meta.stale && (
+              <p className="alert alert-info">
+                Daftar produk ditampilkan dari data terakhir yang tersimpan. Stok dan harga mungkin
+                belum yang terbaru.
+              </p>
+            )}
+            <div className="grid">
+              {data.products.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          </>
         )}
       </AsyncView>
     </section>

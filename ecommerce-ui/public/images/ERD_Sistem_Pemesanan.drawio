@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-08T03:30:00.000Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="erd-resto" name="ERD Sistem Pemesanan">
+    <mxGraphModel dx="1381" dy="622" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1450" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="kategori_menu" value="&lt;table border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;border-collapse:collapse;width:100%;font-family:Arial;font-size:13px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;border-bottom:1px solid #333;text-align:center;padding:3px;font-size:14px&quot;&gt;kategori_menu&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ kategori_id : INT «PK»&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ nama_kategori : VARCHAR(50)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ deskripsi : TEXT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#333333;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="183" y="57" width="212" height="81" as="geometry" />
+        </mxCell>
+        <mxCell id="users" value="&lt;table border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;border-collapse:collapse;width:100%;font-family:Arial;font-size:13px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;border-bottom:1px solid #333;text-align:center;padding:3px;font-size:14px&quot;&gt;users&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ user_id : INT «PK»&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ nama_lengkap : VARCHAR(100)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ email : VARCHAR(100) «UNIQUE»&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ password : VARCHAR(255)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ no_hp : VARCHAR(20)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ alamat : TEXT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ role : ENUM(&amp;#x27;pelanggan&amp;#x27;, &amp;#x27;admin&amp;#x27;, &amp;#x27;kasir&amp;#x27;, &amp;#x27;kurir&amp;#x27;)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ created_at : TIMESTAMP&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#333333;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="583" y="22" width="316" height="152" as="geometry" />
+        </mxCell>
+        <mxCell id="menu" value="&lt;table border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;border-collapse:collapse;width:100%;font-family:Arial;font-size:13px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;border-bottom:1px solid #333;text-align:center;padding:3px;font-size:14px&quot;&gt;menu&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ menu_id : INT «PK»&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ kategori_id : INT «FK»&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ nama_menu : VARCHAR(100)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ deskripsi : TEXT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ harga : DECIMAL(10,2)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ stok : INT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ gambar_url : VARCHAR(255)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ status_tersedia : BOOLEAN&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#333333;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="188" y="240" width="203" height="152" as="geometry" />
+        </mxCell>
+        <mxCell id="pesanan" value="&lt;table border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;border-collapse:collapse;width:100%;font-family:Arial;font-size:13px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;border-bottom:1px solid #333;text-align:center;padding:3px;font-size:14px&quot;&gt;pesanan&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ pesanan_id : INT «PK»&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ user_id : INT «FK»&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ kode_pesanan : VARCHAR(30) «UNIQUE»&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ tanggal_pesan : DATETIME&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ tipe_pesanan : ENUM(&amp;#x27;delivery&amp;#x27;, &amp;#x27;pickup&amp;#x27;, &amp;#x27;dine_in&amp;#x27;)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ alamat_pengiriman : TEXT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ ongkos_kirim : DECIMAL(10,2)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ total_harga : DECIMAL(10,2)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ status_pesanan : ENUM(&amp;#x27;menunggu_bayar&amp;#x27;, &amp;#x27;diproses&amp;#x27;, &amp;#x27;siap_diambil&amp;#x27;, &amp;#x27;dikirim&amp;#x27;, &amp;#x27;selesai&amp;#x27;, &amp;#x27;dibatalkan&amp;#x27;)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ catatan_pesanan : TEXT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#333333;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="420" y="226" width="642" height="181" as="geometry" />
+        </mxCell>
+        <mxCell id="keranjang" value="&lt;table border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;border-collapse:collapse;width:100%;font-family:Arial;font-size:13px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;border-bottom:1px solid #333;text-align:center;padding:3px;font-size:14px&quot;&gt;keranjang&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ keranjang_id : INT «PK»&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ user_id : INT «FK»&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ menu_id : INT «FK»&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ jumlah : INT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ catatan : VARCHAR(255)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#333333;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="55" y="473" width="174" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="detail_pesanan" value="&lt;table border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;border-collapse:collapse;width:100%;font-family:Arial;font-size:13px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;border-bottom:1px solid #333;text-align:center;padding:3px;font-size:14px&quot;&gt;detail_pesanan&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ detail_id : INT «PK»&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ pesanan_id : INT «FK»&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ menu_id : INT «FK»&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ jumlah : INT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ harga_satuan : DECIMAL(10,2)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ subtotal : DECIMAL(10,2)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ catatan_item : VARCHAR(255)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#333333;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="259" y="458" width="209" height="138" as="geometry" />
+        </mxCell>
+        <mxCell id="pembayaran" value="&lt;table border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;border-collapse:collapse;width:100%;font-family:Arial;font-size:13px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;border-bottom:1px solid #333;text-align:center;padding:3px;font-size:14px&quot;&gt;pembayaran&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ pembayaran_id : INT «PK»&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ pesanan_id : INT «FK»&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ metode_bayar : ENUM(&amp;#x27;qris&amp;#x27;, &amp;#x27;transfer_bank&amp;#x27;, &amp;#x27;ewallet&amp;#x27;, &amp;#x27;cod&amp;#x27;)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ jumlah_bayar : DECIMAL(10,2)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ status_bayar : ENUM(&amp;#x27;pending&amp;#x27;, &amp;#x27;berhasil&amp;#x27;, &amp;#x27;gagal&amp;#x27;, &amp;#x27;refund&amp;#x27;)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ bukti_bayar : VARCHAR(255)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ waktu_bayar : DATETIME&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#333333;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="498" y="458" width="392" height="138" as="geometry" />
+        </mxCell>
+        <mxCell id="pengiriman" value="&lt;table border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;border-collapse:collapse;width:100%;font-family:Arial;font-size:13px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;border-bottom:1px solid #333;text-align:center;padding:3px;font-size:14px&quot;&gt;pengiriman&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ pengiriman_id : INT «PK»&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ pesanan_id : INT «FK»&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ kurir_id : INT «FK»&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ status_kirim : ENUM(&amp;#x27;menunggu_kurir&amp;#x27;, &amp;#x27;dalam_perjalanan&amp;#x27;, &amp;#x27;terkirim&amp;#x27;)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ waktu_berangkat : DATETIME&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:2px 6px;white-space:nowrap&quot;&gt;○ waktu_sampai : DATETIME&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#333333;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="920" y="466" width="450" height="123" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" value="mengelompokkan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERone;startArrow=ERone;endFill=0;startFill=0;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="kategori_menu" target="menu">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="289" y="181" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r2" value="membuat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERone;startArrow=ERone;endFill=0;startFill=0;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="users" target="pesanan">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="741" y="195" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r3" value="memiliki" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERone;startArrow=ERone;endFill=0;startFill=0;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="users" target="keranjang">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="156" />
+              <mxPoint x="120" y="448" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r4" value="dimasukkan ke" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERone;startArrow=ERone;endFill=0;startFill=0;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="menu" target="keranjang">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r5" value="tercantum dalam" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERone;startArrow=ERone;endFill=0;startFill=0;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="menu" target="detail_pesanan">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="325" y="425" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r6" value="terdiri dari" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERone;startArrow=ERone;endFill=0;startFill=0;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="pesanan" target="detail_pesanan">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="444" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r7" value="memiliki" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERone;startArrow=ERone;endFill=0;startFill=0;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="pesanan" target="pembayaran">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="694" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r8" value="memiliki (jika delivery)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERone;startArrow=ERone;endFill=0;startFill=0;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="pesanan" target="pengiriman">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="990" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r9" value="mengantar (role kurir)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERone;startArrow=ERone;endFill=0;startFill=0;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="users" target="pengiriman">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1215" y="98" />
+              <mxPoint x="1215" y="448" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
