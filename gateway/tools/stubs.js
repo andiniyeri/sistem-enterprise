@@ -1,5 +1,11 @@
-﻿import http from 'node:http'
+﻿// tools/stubs.js
+// Product-service dan review-service palsu dengan data tetap, untuk berlatih dan menguji
+// tanpa MySQL dan MongoDB. Bentuk jawabannya sama dengan service asli.
+//
+// node tools/stubs.js (product di 3000, review di 3002)
+import http from 'node:http'
 import { pathToFileURL } from 'node:url'
+import { createLogger } from '../logger.js'
 
 const products = [
   { id: 1, name: 'Kopi Arabika 250g', description: 'Kopi sangrai medium', price: '45000.00', stock: 30 },
@@ -44,19 +50,47 @@ function reviewService(req, res) {
   return json(res, 200, { message: 'Berhasil', data: { summary: summarize(list), reviews: list } })
 }
 
-export function startStubs({ productPort = 3000, reviewPort = 3002 } = {}) {
+// Mencatat setiap request yang diterima, lengkap dengan X-Request-Id dari gateway.
+function logged(name, handler, verbose) {
+  if (!verbose) return handler
+  const log = createLogger({ service: name })
+  return (req, res) => {
+    const started = performance.now()
+    res.on('close', () => {
+      log[req.url === '/health' ? 'debug' : 'info']('request selesai', {
+        requestId: req.headers['x-request-id'],
+        method: req.method,
+        path: req.url,
+        status: res.statusCode,
+        ms: Math.round(performance.now() - started),
+      })
+    })
+    handler(req, res)
+  }
+}
+
+// Setiap service punya /health: jawaban cepat yang menandakan prosesnya hidup.
+function withHealth(name, handler) {
+  return (req, res) =>
+    req.method === 'GET' && req.url === '/health' ? json(res, 200, { status: 'ok', service: name }) : handler(req, res)
+}
+
+export function startStubs({ productPort = 3000, reviewPort = 3002, verbose = false } = {}) {
+  const product = withHealth('product-service', productService)
+  const review = withHealth('review-service', reviewService)
   const servers = [
-    http.createServer(productService).listen(productPort),
-    http.createServer(reviewService).listen(reviewPort),
+    http.createServer(logged('product-stub', product, verbose)).listen(productPort),
+    http.createServer(logged('review-stub', review, verbose)).listen(reviewPort),
   ]
   return {
-    stop: () => Promise.all(servers.map((server) => new Promise((resolve) => (server.closeAllConnections(), server.close(resolve))))),
+    stop: () =>
+      Promise.all(servers.map((server) => new Promise((resolve) => (server.closeAllConnections(), server.close(resolve))))),
   }
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const productPort = Number(process.env.PRODUCT_PORT ?? 3000)
   const reviewPort = Number(process.env.REVIEW_PORT ?? 3002)
-  startStubs({ productPort, reviewPort })
+  startStubs({ productPort, reviewPort, verbose: true })
   console.log(`Stub product di :${productPort}, stub review di :${reviewPort}`)
 }

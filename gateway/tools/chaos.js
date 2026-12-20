@@ -30,7 +30,7 @@ export function createChaos({ target, port }) {
         hits = 0
         failed = 0
       } catch {
-        return sendJson(res, 400, { message: 'JSON pada /_chaos tidak valid' })
+        return sendJson(res, 400, { message: 'JSON pada /__chaos tidak valid' })
       }
     }
     sendJson(res, 200, { state, hits })
@@ -66,7 +66,7 @@ export function createChaos({ target, port }) {
 
   const server = http.createServer(async (req, res) => {
     try {
-      if (req.url.startsWith('/_chaos')) return await control(req, res)
+      if (req.url.startsWith('/__chaos')) return await control(req, res)
       hits++
       switch (state.mode) {
         case 'slow':

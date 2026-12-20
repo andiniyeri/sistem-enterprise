@@ -16,6 +16,8 @@ const rules = [
 
   // Keadaan circuit breaker khusus admin
   { methods: READ, path: /^\/health\/circuits$/, access: 'admin' },
+  { methods: READ, path: /^\/metrics$/, access: 'admin' },
+  { methods: READ, path: /^\/health\/stats$/, access: 'admin' },
 
   // Mengubah produk khusus admin
   { methods: WRITE, path: /^\/products(\/\d+)?$/, access: 'admin' },
